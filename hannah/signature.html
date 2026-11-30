@@ -6,8 +6,8 @@
   <div style="font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:8px;">Hannah Walker: email signature</div>
   <div style="font-size:14px;line-height:21px;color:#3a3a3a;margin-bottom:14px;">
     1. Click <b>Copy signature</b> (or click the signature and press Cmd+A, then Cmd+C).<br>
-    2. In Gmail: <b>Settings, See all settings, General, Signature</b>. Delete the old one, click <b>+ Create new</b>, click in the box, press <b>Cmd+V</b>.<br>
-    3. Set both dropdowns to it, <b>Save Changes</b>, reload Gmail.
+    2. Mail on a Mac: <b>Mail, Settings, Signatures</b>, pick your iCloud account, click <b>+</b>. Untick <b>Always match my default message font</b>, click in the box, press <b>Cmd+V</b>.<br>
+    3. Close Settings, open a new message and send yourself a test.
   </div>
   <button id="b" style="font-size:14px;font-weight:700;padding:11px 20px;background:#C5A95E;border:0;border-radius:3px;cursor:pointer;color:#1a1a1a;">Copy signature</button>
   <span id="m" style="font-size:13px;color:#2e7d32;margin-left:12px;"></span>
@@ -68,7 +68,7 @@ document.getElementById('b').onclick=async function(){
   var el=document.getElementById('sig'), html=el.innerHTML, m=document.getElementById('m');
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);
-    m.textContent='Copied. Now paste it into Gmail.';
+    m.textContent='Copied. Now paste it into your signature box.';
   }catch(e){
     var r=document.createRange(); r.selectNode(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
     m.style.color='#a3874a'; m.textContent='Selected. Press Cmd+C to copy.';
