@@ -6,8 +6,8 @@
   <div style="font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:8px;">Hannah Walker: email signature</div>
   <div style="font-size:14px;line-height:21px;color:#3a3a3a;margin-bottom:14px;">
     1. Click <b>Copy signature</b> (or click the signature and press Cmd+A, then Cmd+C).<br>
-    2. Mail on a Mac: <b>Mail, Settings, Signatures</b>, pick your iCloud account, click <b>+</b>. Untick <b>Always match my default message font</b>, click in the box, press <b>Cmd+V</b>.<br>
-    3. Close Settings, open a new message and send yourself a test.
+    2. In Gmail: <b>Settings, See all settings, General, Signature</b>. Delete the old one, click <b>+ Create new</b>, click in the box, press <b>Cmd+V</b>.<br>
+    3. Set both dropdowns to it, <b>Save Changes</b>, reload Gmail.
   </div>
   <button id="b" style="font-size:14px;font-weight:700;padding:11px 20px;background:#C5A95E;border:0;border-radius:3px;cursor:pointer;color:#1a1a1a;">Copy signature</button>
   <span id="m" style="font-size:13px;color:#2e7d32;margin-left:12px;"></span>
@@ -32,8 +32,8 @@
 
       <div style="font-family:'Museo Sans', 'MuseoSans', 'Museo Sans 300', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;line-height:21px;font-weight:300;color:#3A3A3A;padding-top:12px;">
         <a href="tel:+16238102864" style="color:#3A3A3A;text-decoration:none;">(623) 810-2864</a><br>
-        <a href="mailto:hwalker25@icloud.com" style="color:#3A3A3A;text-decoration:none;">hwalker25@icloud.com</a><br>
-        <a href="https://hannahwalker.myrealtyonegroup.com/" style="color:#A3874A;text-decoration:none;font-weight:500;font-size:12px;letter-spacing:0.2px;">hannahwalker.myrealtyonegroup.com</a>
+        <a href="mailto:info@movehannah.com" style="color:#3A3A3A;text-decoration:none;">info@movehannah.com</a><br>
+        <a href="https://hannahwalker.myrealtyonegroup.com/" style="color:#A3874A;text-decoration:none;font-weight:500;font-size:12px;letter-spacing:0.2px;">movehannah.com</a>
       </div>
 
       <div style="font-family:'Museo Sans', 'MuseoSans', 'Museo Sans 300', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:11px;line-height:17px;font-weight:300;color:#7A7A7A;padding-top:10px;">
@@ -68,7 +68,7 @@ document.getElementById('b').onclick=async function(){
   var el=document.getElementById('sig'), html=el.innerHTML, m=document.getElementById('m');
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);
-    m.textContent='Copied. Now paste it into your signature box.';
+    m.textContent='Copied. Now paste it into Gmail.';
   }catch(e){
     var r=document.createRange(); r.selectNode(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
     m.style.color='#a3874a'; m.textContent='Selected. Press Cmd+C to copy.';
