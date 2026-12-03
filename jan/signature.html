@@ -6,8 +6,8 @@
   <div style="font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:8px;">Jan Croft: email signature</div>
   <div style="font-size:14px;line-height:21px;color:#3a3a3a;margin-bottom:14px;">
     1. Click <b>Copy signature</b> (or click the signature and press Cmd+A, then Cmd+C).<br>
-    2. In Gmail: <b>Settings, See all settings, General, Signature</b>. Delete the old one, click <b>+ Create new</b>, click in the box, press <b>Cmd+V</b>.<br>
-    3. Set both dropdowns to it, <b>Save Changes</b>, reload Gmail.
+    2. New Outlook: <b>Settings, Accounts, Signatures</b>, click <b>+ New signature</b>, click in the box, paste. Classic Outlook: <b>File, Options, Mail, Signatures, New</b>, paste.<br>
+    3. Set it as the default for new messages and replies, <b>Save</b>, then send yourself a test.
   </div>
   <button id="b" style="font-size:14px;font-weight:700;padding:11px 20px;background:#C5A95E;border:0;border-radius:3px;cursor:pointer;color:#1a1a1a;">Copy signature</button>
   <span id="m" style="font-size:13px;color:#2e7d32;margin-left:12px;"></span>
@@ -19,7 +19,7 @@
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Museo Sans', 'MuseoSans', 'Museo Sans 300', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
   <tr>
     <td valign="middle" style="padding:0 18px 0 0;">
-      <img src="https://one2threeone.github.io/rog-signatures/jan/croft-logo.png" width="100" height="67" border="0" alt="Croft N Croft Real Estate Concierges" style="display:block;width:100px;height:67px;outline:none;text-decoration:none;border:0;">
+      <img src="https://one2threeone.github.io/rog-signatures/jan/croft-logo.png" width="120" height="80" border="0" alt="Croft N Croft Real Estate Concierges" style="display:block;width:120px;height:80px;outline:none;text-decoration:none;border:0;">
     </td>
     <td width="2" bgcolor="#C5A95E" style="width:2px;background-color:#C5A95E;font-size:0;line-height:0;">
       <div style="width:2px;font-size:1px;line-height:1px;">&nbsp;</div>
@@ -68,7 +68,7 @@ document.getElementById('b').onclick=async function(){
   var el=document.getElementById('sig'), html=el.innerHTML, m=document.getElementById('m');
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);
-    m.textContent='Copied. Now paste it into Gmail.';
+    m.textContent='Copied. Now paste it into your signature box.';
   }catch(e){
     var r=document.createRange(); r.selectNode(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
     m.style.color='#a3874a'; m.textContent='Selected. Press Cmd+C to copy.';
